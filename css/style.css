@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* TYPOGRAPHY */
+.text-h1-semibold {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 130%;
+  color: #ffffff;
+}
+.text-h2-medium {
+  font-size: 36px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.text-h2-regular {
+  font-size: 36px;
+  font-weight: 400;
+  color: #ffffff;
+}
+.text-h2-semibold {
+  font-size: 36px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.text-h3-regular {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 29.2px;
+  color: #ffffff;
+}
+.text-h3-medium {
+  font-size: 30px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.text-h4-regular {
+  font-size: 18px;
+  font-weight: 400;
+  color: #ffffff;
+}
+.text-body-lg {
+  font-size: 18px;
+  font-weight: 400;
+}
+.text-body-reg-regular {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 160%;
+}
+.text-body-reg-medium {
+  font-size: 16px;
+  font-weight: 500;
+}
+.text-caption-reg-regular {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+}
+.text-caption-reg-italic {
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+}
+.text-caption-reg-medium {
+  font-size: 14px;
+  font-weight: 500;
+}
+.text-caption-small {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* BUTTONS */
+.btn-black {
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background-color: #030303;
+  border: 1px solid #ffffff;
+  box-shadow: 1.96px 2.8px 0px #ffffff;
+  transition: box-shadow 0.3s ease-out;
+}
+.btn-black:hover {
+  box-shadow: none;
+  background-color: #1a1a1a;
+}
+
+.btn-white {
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  color: #030303;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  border: 1px solid #a0a0a0;
+  box-shadow: 1.96px 2.8px 0px #a0a0a0;
+  transition: box-shadow 0.3s ease-out;
+}
+.btn-white:hover {
+  box-shadow: none;
+  background-color: #f0f0f0;
+}
+
+.btn-sky {
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background-color: #16adfa;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+}
+.btn-sky:hover {
+  background-color: #ffffff;
+  color: #16adfa;
+}
+.footer-form-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  color: #030303;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background-color: #ffffff;
+  border: 1px solid #a0a0a0;
+  box-shadow: 1.96px 2.8px 0px #a0a0a0;
+  transition: box-shadow 0.3s ease-out;
+}
+
+.footer-form-btn:hover {
+  box-shadow: none;
+  background-color: #f0f0f0;
+}
+
+/* BASE */
+:root {
+  background-color: #000000;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+#mobile-menu {
+  transform: translateY(-10px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+#mobile-menu.is-open {
+  transform: translateY(0);
+}
+
+.accordion-trigger .accordion-icon {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.accordion-trigger:hover .accordion-icon {
+  opacity: 1;
+}
+
+.accordion-trigger {
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  background: rgba(255, 255, 255, 0.05);
+}

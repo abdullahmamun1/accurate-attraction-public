@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./assets/logo.png" type="image/png" />
+    <title>Accurate Attraction</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand-50: #ffffff;
+        --color-brand-100: #e1e1e2;
+        --color-brand-200: #c4c4c4;
+        --color-brand-300: #a7a7a8;
+        --color-brand-400: #8b8b8c;
+        --color-brand-500: #717171;
+        --color-brand-600: #575757;
+        --color-brand-700: #3f3f3f;
+        --color-brand-800: #282828;
+        --color-brand-900: #131313;
+        --color-brand-950: #030303;
+      }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- HEADER  -->
+    <header>
+      <!-- Navbar -->
+      <nav
+        class="navbar w-11/12 mx-auto px-4 py-4 mt-2 rounded-full fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+      >
+        <div class="navbar-start">
+          <!-- Hamburger / Close button -->
+          <button
+            id="menu-toggle"
+            type="button"
+            class="lg:hidden relative inline-flex items-center justify-center p-1 text-white"
+          >
+            <svg
+              id="icon-open"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-7 w-7"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </button>
+
+          <!-- Desktop menu -->
+          <ul
+            class="menu menu-horizontal text-caption-small text-brand-50 px-1 hidden lg:flex"
+          >
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="index.html">HOME</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="products.html">PRODUCTS</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="about.html">ABOUT</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="contact.html">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="navbar-center">
+          <a href="index.html" class="cursor-pointer">
+            <img src="./assets/logo.png" alt="" />
+          </a>
+        </div>
+
+        <div class="navbar-end">
+          <a href="#" class="relative inline-flex mr-2 md:mr-5">
+            <svg
+              class="w-6 h-6"
+              xmlns="http://www.w3.org/2000/svg"
+              width="27"
+              height="27"
+              viewBox="0 0 27 27"
+              fill="none"
+            >
+              <path
+                d="M6.11667 25.8833C5.59444 25.3611 5.33333 24.7333 5.33333 24C5.33333 23.2667 5.59444 22.6389 6.11667 22.1167C6.63889 21.5944 7.26667 21.3333 8 21.3333C8.73333 21.3333 9.36111 21.5944 9.88333 22.1167C10.4056 22.6389 10.6667 23.2667 10.6667 24C10.6667 24.7333 10.4056 25.3611 9.88333 25.8833C9.36111 26.4056 8.73333 26.6667 8 26.6667C7.26667 26.6667 6.63889 26.4056 6.11667 25.8833ZM19.45 25.8833C18.9278 25.3611 18.6667 24.7333 18.6667 24C18.6667 23.2667 18.9278 22.6389 19.45 22.1167C19.9722 21.5944 20.6 21.3333 21.3333 21.3333C22.0667 21.3333 22.6944 21.5944 23.2167 22.1167C23.7389 22.6389 24 23.2667 24 24C24 24.7333 23.7389 25.3611 23.2167 25.8833C22.6944 26.4056 22.0667 26.6667 21.3333 26.6667C20.6 26.6667 19.9722 26.4056 19.45 25.8833ZM6.86667 5.33333L10.0667 12H19.4L23.0667 5.33333H6.86667ZM5.6 2.66667H25.2667C25.7778 2.66667 26.1667 2.89445 26.4333 3.35C26.7 3.80556 26.7111 4.26667 26.4667 4.73333L21.7333 13.2667C21.4889 13.7111 21.1611 14.0556 20.75 14.3C20.3389 14.5444 19.8889 14.6667 19.4 14.6667H9.46667L8 17.3333H24V20H8C7 20 6.24444 19.5611 5.73333 18.6833C5.22222 17.8056 5.2 16.9333 5.66667 16.0667L7.46667 12.8L2.66667 2.66667H0V0H4.33333L5.6 2.66667Z"
+                fill="white"
+              />
+            </svg>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-brand-50 text-brand-950 text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center"
+              >2</span
+            >
+          </a>
+        </div>
+
+        <!-- Mobile menu -->
+        <div
+          id="mobile-menu"
+          class="fixed inset-0 z-40 bg-brand-950 flex-col items-center justify-start pt-24 gap-8 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300"
+        >
+          <button
+            id="menu-close"
+            type="button"
+            class="absolute top-6 right-6 p-6 text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+
+          <a
+            href="index.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >HOME</a
+          >
+          <a
+            href="products.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >PRODUCTS</a
+          >
+          <a
+            href="about.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >ABOUT</a
+          >
+          <a
+            href="contact.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >CONTACT</a
+          >
+        </div>
+      </nav>
+
+      <!-- Marquee Track  -->
+      <div
+        class="marquee cursor-pointer overflow-hidden bg-black py-6 w-full mt-15 md:mt-25"
+      >
+        <div
+          class="flex whitespace-nowrap marquee-track text-caption-reg-regular text-brand-100"
+        >
+          <!-- Copy 1 -->
+          <div class="flex shrink-0 items-center">
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+          </div>
+
+          <!-- Copy 2 -->
+          <div class="flex shrink-0 items-center">
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+            <span class="px-6">·</span>
+            <span>Free Shipping on Orders Over $75</span>
+            <span class="px-6">·</span>
+            <span class="">Sales Ends Soon</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SECTION  -->
+    <main>
+      <!-- Product Section  -->
+      <section
+        class="product w-11/12 md:max-w-[650px] lg:max-w-[1200px] mx-auto mt-5 md:mt-10 mb-17.5 md:mb-35"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <!-- Image -->
+          <div class="rounded-2xl overflow-hidden border border-brand-700">
+            <img
+              id="main-image"
+              src="./assets/journal.jpg"
+              class="w-full h-full object-cover"
+              alt=""
+            />
+          </div>
+
+          <!-- Product Details -->
+          <div>
+            <h5 class="text-caption-reg-regular text-brand-100 uppercase">
+              EVERYTHING STARTS WITH YOU
+            </h5>
+            <h2 class="text-h2-medium my-2 md:my-5">
+              The Attraction Method Journal
+            </h2>
+
+            <!-- Rating -->
+            <div class="flex items-center mb-5">
+              <div class="flex items-center space-x-1">
+                <svg
+                  class="w-5 h-5 text-warning"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                  />
+                </svg>
+                <svg
+                  class="w-5 h-5 text-warning"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                  />
+                </svg>
+                <svg
+                  class="w-5 h-5 text-warning"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                  />
+                </svg>
+                <svg
+                  class="w-5 h-5 text-warning"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                  />
+                </svg>
+                <svg
+                  class="w-5 h-5 text-warning"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                  />
+                </svg>
+              </div>
+              <p class="ml-4 text-brand-200 text-caption-reg-regular">
+                Read by 10,000+ Minds
+              </p>
+            </div>
+
+            <!-- Price -->
+            <div class="flex items-center justify-between gap-2 my-10">
+              <h4 class="text-h4-regular">You Save $20.00 USD</h4>
+              <div class="flex gap-3 items-center">
+                <h4 class="text-brand-200 text-body-lg line-through">
+                  $39.00 USD
+                </h4>
+                <h4 class="text-h4-regular">$19.00 USD</h4>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-caption-reg-regular text-brand-100 mb-8">
+              Coil Bound - Guided Practice Journal. <br /><br />
+              Thirty practices. Thirty sections of guided reflection, deep
+              writing space, and conscious integration. The book teaches the
+              system. The journal is where it becomes yours.
+            </p>
+
+            <!-- Button -->
+            <div>
+              <div class="flex flex-col gap-2">
+                <a href="#" class="btn-white mt-4">Order Now</a>
+
+                <!-- In Stock -->
+                <div class="flex items-center gap-2 mt-3">
+                  <div
+                    class="relative flex items-center justify-center w-6 h-6"
+                  >
+                    <span class="relative flex size-3.5">
+                      <span
+                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ca630]"
+                      ></span>
+                      <span
+                        class="relative inline-flex size-3.5 rounded-full bg-[rgba(74,222,128)]"
+                      ></span>
+                    </span>
+                  </div>
+                  <span class="text-caption-reg-regular text-brand-100"
+                    >In Stock, Ready To Go</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra Product -->
+        <div class="mt-12">
+          <h4 class="my-6 text-brand-50 text-body-reg-regular">
+            COMPLETE YOUR ATTRACTION EXPERIENCE
+          </h4>
+          <div
+            class="flex gap-3 items-center py-6 px-4 max-w-[650px] rounded-xl my-2 bg-brand-950 border border-brand-50 drop-shadow-[1.96px_2.8px_0px_#FFFFFF]"
+          >
+            <img
+              class="w-20 sm:w-[134px] h-auto shrink-0 object-cover rounded-lg"
+              src="./assets/display-4.png"
+              alt=""
+            />
+            <div class="flex-1 min-w-0">
+              <h6 class="text-caption-small text-brand-200 mb-2 sm:mb-4">
+                Customers Also Love
+              </h6>
+              <h4
+                class="text-caption-reg-regular text-brand-50 mb-1 sm:mb-2 truncate"
+              >
+                Deep Frequency - Subliminal Audio Series
+              </h4>
+              <h4 class="text-body-reg-medium text-white">$36.99 USD</h4>
+            </div>
+            <a
+              href="#"
+              class="btn-white shrink-0 text-sm sm:text-base px-3 sm:px-4"
+              >Add +</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Story Section -->
+      <section
+        class="brand-story w-11/12 md:max-w-[650px] lg:max-w-[1200px] mx-auto my-17.5 md:my-35"
+      >
+        <h2
+          class="text-h3-medium md:text-h2-medium text-brand-50 text-center mb-2 md:mb-4"
+        >
+          @accurateattraction
+        </h2>
+        <p class="text-caption-reg-regular text-brand-100 text-center">
+          A growing community with over 600,000+ dreamers
+        </p>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-24 mt-10 md:mt-14"
+        >
+          <article class="order-2 lg:order-1">
+            <h3 class="text-h3-regular text-brand-50 mb-8">
+              Manifestation. Made Practical.
+            </h3>
+            <p class="text-body-reg-regular text-brand-100">
+              There's a quiet voice inside you that knows this isn't all there
+              is.
+              <br /><br />
+              A feeling that life could be richer… not just in money, but in
+              meaning. In health. In joy. In freedom. And yet, no matter how
+              hard you try, it sometimes feels like you're running in place,
+              waiting for a breakthrough that never comes.
+              <br /><br />
+              I know that place.
+              <br />
+              I lived there for years setting goals, staying busy, chasing
+              success, but always feeling like something was missing. It wasn't
+              until I discovered the true power of conscious manifestation that
+              things began to shift. Not instantly. But deeply.
+              <br /><br />
+              This book was born from that journey.
+            </p>
+          </article>
+
+          <div
+            class="order-1 lg:order-2 rounded-xl overflow-hidden border border-[#a0a0a0] shadow-[3.227px_3.227px_0px_0px_#A0A0A0]"
+          >
+            <img
+              class="w-full h-full object-cover"
+              src="./assets/brand-image.png"
+              alt=""
+            />
+          </div>
+        </div>
+      </section>
+      <!-- Community Review Section -->
+      <section
+        class="community-review w-11/12 md:max-w-[650px] lg:max-w-[1200px] my-17.5 lg:my-35 mx-auto"
+      >
+        <h2 class="text-h3-medium md:text-h2-medium text-center mb-2">
+          Satisfied Community
+        </h2>
+        <p class="text-caption-reg-regular text-center text-brand-100">
+          A growing community with over 600,000+ dreamers
+        </p>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-x-5 gap-y-6 mt-10 md:mt-14 mb-8"
+        >
+          <!-- Review 1  -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  SO IN LOVE WITH THIS BOOK!!!
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-1.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2  -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  Tve read The Secret. Think and Grow Rich, all of them. This is
+                  the one that actually made something move
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-2.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    class="ml-2 mr-1"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  I ordered this because of how it locked. I stayed because of
+                  what it said. The Cinematic Edition is genuinety one of the
+                  most beautiful books I own and the content is even better than
+                  the cover promises.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  have read every major book on topic of attraction. This one is
+                  different. It doesn't just tell you what to do, it changes how
+                  you think while you're reading it.
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-4.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5  -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  have read every major book on topic of attraction. This one is
+                  different. It doesn't just tell you what to do, it changes how
+                  you think while you're reading it.
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-5.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 6  -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  I ordered this because of how it locked. I stayed because of
+                  what it said. The Cinematic Edition is genuinety one of the
+                  most beautiful books I own and the content is even better than
+                  the cover promises.
+                </p>
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 7 -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  have read every major book on topic of attraction. This one is
+                  different. It doesn't just tell you what to do, it changes how
+                  you think while you're reading it.
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-7.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 8  -->
+          <div
+            class="flex flex-col justify-between rounded-2xl overflow-hidden bg-[#0d0d0d] border border-brand-700 p-6"
+          >
+            <div class="flex justify-between gap-8 mb-4">
+              <div>
+                <div class="flex items-center mb-3 text-brand-50">
+                  <h1 class="text-body-reg-medium">Emma H.</h1>
+                  <svg
+                    class="ml-2 mr-1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                  >
+                    <path
+                      d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333Z"
+                      fill="white"
+                    />
+                  </svg>
+                  <p class="text-caption-small">Verified</p>
+                </div>
+                <span class="text-caption-small text-brand-200"
+                  >08.12.2025</span
+                >
+                <div class="flex items-center mb-3 mt-4">
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                  <svg
+                    class="w-5 h-5 text-brand-50"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"
+                    />
+                  </svg>
+                </div>
+                <p class="text-caption-small text-brand-100">
+                  have read every major book on topic of attraction. This one is
+                  different. It doesn't just tell you what to do, it changes how
+                  you think while you're reading it.
+                </p>
+              </div>
+              <div class="shrink-0 w-[132px]">
+                <img src="./assets/review-8.png" alt="" />
+              </div>
+            </div>
+            <div>
+              <div class="w-2/3 h-0.5 bg-brand-50"></div>
+              <div class="flex gap-4 mt-4">
+                <div class="w-[50px] h-[50px] rounded-lg overflow-hidden">
+                  <img src="./assets/book-pic.png" alt="" />
+                </div>
+                <h6 class="text-caption-small text-brand-100">
+                  The Power of Attraction (Cinematic)
+                </h6>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- See More Button -->
+        <div class="flex justify-center">
+          <a href="#" class="btn-black">See More Reviews</a>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section
+        class="faq w-11/12 md:max-w-[650px] lg:max-w-[1200px] mx-auto my-17.5 md:my-35"
+      >
+        <h2 class="text-h3-medium md:text-h2-medium text-brand-50 text-center">
+          Frequently Asked Questions
+        </h2>
+
+        <div id="faq-accordion" class="mt-5 md:mt-7">
+          <!-- FAQ 1 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                What is The Power of Attraction about?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                How is this different from other manifestation books?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                Is this book beginner friendly?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                What results can I expect?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                What format does the book come in?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                How long does shipping take?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="accordion-item">
+            <div
+              class="accordion-trigger flex justify-between items-center cursor-pointer px-4 py-6 md:py-8"
+            >
+              <h4 class="text-body-reg-regular text-brand-50">
+                What if I'm not satisfied with the book?
+              </h4>
+              <svg
+                class="accordion-icon w-4 h-4 transition-transform duration-200 shrink-0"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  class="icon-plus"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 4v16m8-8H4"
+                />
+                <path
+                  class="icon-minus hidden"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 12H4"
+                />
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <p class="text-caption-reg-regular text-brand-300 p-4">
+                The Power of Attraction is a complete step-by-step system for
+                consciously attracting what you want, whether that is wealth,
+                love, success, or personal growth. Across 30 chapters and 40
+                guided practices, it walks you through exactly how your inner
+                state creates your outer experience and gives you the specific
+                tools to shift one so the other follows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer border-t border-brand-700">
+      <div
+        class="flex flex-col lg:flex-row justify-between gap-10 w-11/12 md:max-w-[650px] lg:max-w-[1200px] mx-auto py-10 lg:py-20 lg:items-stretch"
+      >
+        <div class="flex flex-col md:flex-row gap-13">
+          <div>
+            <img src="./assets/logo.png" alt="" />
+            <p class="text-caption-reg-italic text-brand-50 mt-2 mb-4">
+              Enter your email address to receive occasional emails from us.
+            </p>
+            <form action="" method="" class="mb-5">
+              <input
+                type="email"
+                placeholder="Email"
+                class="input border border-brand-50 bg-transparent py-3 mb-2"
+              />
+              <button type="submit" class="footer-form-btn">Submit</button>
+            </form>
+
+            <h3 class="text-body-lg text-brand-50 mb-6">Our Socials</h3>
+            <div class="">
+              <ul class="flex gap-2">
+                <li>
+                  <a href="#"
+                    ><img src="./assets/instagram.svg" alt="Instagram"
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"><img src="./assets/tiktok.svg" alt="TikTok" /></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Info Links -->
+          <div class="min-w-[130px]">
+            <h3 class="text-body-lg text-brand-50 mb-5">Info</h3>
+            <ul
+              class="space-y-2 text-caption-reg-regular text-brand-50 underline"
+            >
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Refund Policy</a></li>
+              <li><a href="#">Shipping Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="w-[300px] lg:w-[600px] ml-0 lg:ml-30 flex flex-col justify-between"
+        >
+          <p class="text-caption-reg-italic text-brand-50 mb-5 lg:mb-0">
+            AA's products are solely educational. They are not intended to
+            diagnose, treat, or cure any medical condition. Results may vary.
+          </p>
+
+          <div>
+            <p class="text-body-reg-regular text-brand-50 mb-5 lg:mb-0">
+              © 2026, AccurateAttraction
+            </p>
+            <img src="./assets/cards.png" alt="Accepted payment cards" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./js/script.js"></script>
+  </body>
+</html>

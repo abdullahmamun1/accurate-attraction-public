@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./assets/logo.png" type="image/png" />
+    <title>Accurate Attraction</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand-50: #ffffff;
+        --color-brand-100: #e1e1e2;
+        --color-brand-200: #c4c4c4;
+        --color-brand-300: #a7a7a8;
+        --color-brand-400: #8b8b8c;
+        --color-brand-500: #717171;
+        --color-brand-600: #575757;
+        --color-brand-700: #3f3f3f;
+        --color-brand-800: #282828;
+        --color-brand-900: #131313;
+        --color-brand-950: #030303;
+      }
+    </style>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- HEADER - HERO SECTION  -->
+    <header>
+      <!-- Navbar -->
+      <nav
+        class="navbar w-11/12 mx-auto px-4 py-4 mt-2 rounded-full fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
+      >
+        <div class="navbar-start">
+          <!-- Hamburger / Close button -->
+          <button
+            id="menu-toggle"
+            type="button"
+            class="lg:hidden relative inline-flex items-center justify-center p-1 text-white"
+          >
+            <svg
+              id="icon-open"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-7 w-7"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </button>
+
+          <!-- Desktop menu -->
+          <ul
+            class="menu menu-horizontal text-caption-small text-brand-50 px-1 hidden lg:flex"
+          >
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="index.html">HOME</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="products.html">PRODUCTS</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="about.html">ABOUT</a>
+            </li>
+            <li class="hover:text-brand-200 transition-colors">
+              <a href="contact.html">CONTACT</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="navbar-center">
+          <a href="index.html" class="cursor-pointer">
+            <img src="./assets/logo.png" alt="" />
+          </a>
+        </div>
+
+        <div class="navbar-end">
+          <a href="#" class="relative inline-flex mr-2 md:mr-5">
+            <svg
+              class="w-6 h-6"
+              xmlns="http://www.w3.org/2000/svg"
+              width="27"
+              height="27"
+              viewBox="0 0 27 27"
+              fill="none"
+            >
+              <path
+                d="M6.11667 25.8833C5.59444 25.3611 5.33333 24.7333 5.33333 24C5.33333 23.2667 5.59444 22.6389 6.11667 22.1167C6.63889 21.5944 7.26667 21.3333 8 21.3333C8.73333 21.3333 9.36111 21.5944 9.88333 22.1167C10.4056 22.6389 10.6667 23.2667 10.6667 24C10.6667 24.7333 10.4056 25.3611 9.88333 25.8833C9.36111 26.4056 8.73333 26.6667 8 26.6667C7.26667 26.6667 6.63889 26.4056 6.11667 25.8833ZM19.45 25.8833C18.9278 25.3611 18.6667 24.7333 18.6667 24C18.6667 23.2667 18.9278 22.6389 19.45 22.1167C19.9722 21.5944 20.6 21.3333 21.3333 21.3333C22.0667 21.3333 22.6944 21.5944 23.2167 22.1167C23.7389 22.6389 24 23.2667 24 24C24 24.7333 23.7389 25.3611 23.2167 25.8833C22.6944 26.4056 22.0667 26.6667 21.3333 26.6667C20.6 26.6667 19.9722 26.4056 19.45 25.8833ZM6.86667 5.33333L10.0667 12H19.4L23.0667 5.33333H6.86667ZM5.6 2.66667H25.2667C25.7778 2.66667 26.1667 2.89445 26.4333 3.35C26.7 3.80556 26.7111 4.26667 26.4667 4.73333L21.7333 13.2667C21.4889 13.7111 21.1611 14.0556 20.75 14.3C20.3389 14.5444 19.8889 14.6667 19.4 14.6667H9.46667L8 17.3333H24V20H8C7 20 6.24444 19.5611 5.73333 18.6833C5.22222 17.8056 5.2 16.9333 5.66667 16.0667L7.46667 12.8L2.66667 2.66667H0V0H4.33333L5.6 2.66667Z"
+                fill="white"
+              />
+            </svg>
+            <span
+              id="cart-count"
+              class="absolute -top-2 -right-2 bg-brand-50 text-brand-950 text-[10px] font-semibold w-4 h-4 rounded-full flex items-center justify-center"
+              >2</span
+            >
+          </a>
+        </div>
+
+        <!-- Mobile menu -->
+        <div
+          id="mobile-menu"
+          class="fixed inset-0 z-40 bg-brand-950 flex-col items-center justify-start pt-24 gap-8 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300"
+        >
+          <button
+            id="menu-close"
+            type="button"
+            class="absolute top-6 right-6 p-6 text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+
+          <a
+            href="index.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >HOME</a
+          >
+          <a
+            href="products.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >PRODUCTS</a
+          >
+          <a
+            href="about.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >ABOUT</a
+          >
+          <a
+            href="contact.html"
+            class="text-white text-xl uppercase tracking-widest hover:text-brand-300 transition-colors"
+            >CONTACT</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN SECTION  -->
+    <main
+      class="contact min-h-screen w-11/12 md:max-w-[650px] lg:max-w-[1000px] mx-auto my-27.5 md:my-45"
+    >
+      <h2 class="text-h2-semibold text-center md:text-left mb-2">Contact Us</h2>
+      <p class="text-body-reg-regular text-center md:text-left text-brand-100">
+        Our team will get back to you within 24 - 48 business hours.
+      </p>
+      <!-- CONTACT FORM  -->
+      <form class="w-full md:w-3/4">
+        <div class="mt-10 md:mt-14">
+          <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="Name"
+            autocomplete="name"
+            required
+            class="w-full rounded-lg mb-6 bg-transparent px-3.5 py-2.5 text-brand-50 placeholder:text-brand-200 border border-brand-700 hover:border-brand-300 focus:border-brand-50 transition-colors duration-300"
+          />
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+            class="w-full rounded-lg mb-6 bg-transparent px-3.5 py-2.5 text-brand-50 placeholder:text-brand-200 border border-brand-700 hover:border-brand-300 focus:border-brand-50 transition-colors duration-300"
+          />
+          <textarea
+            id="about"
+            name="about"
+            placeholder="Message"
+            rows="3"
+            required
+            class="w-full rounded-lg bg-transparent px-3.5 py-2.5 text-brand-50 placeholder:text-brand-200 border border-brand-700 hover:border-brand-300 focus:border-brand-50 transition-colors duration-300"
+          ></textarea>
+        </div>
+        <div class="mt-6 w-full flex justify-center md:justify-start">
+          <button type="submit" class="w-1/2 btn-white">Submit</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer border-t border-brand-700">
+      <div
+        class="flex flex-col lg:flex-row justify-between gap-10 w-11/12 md:max-w-[650px] lg:max-w-[1200px] mx-auto py-10 lg:py-20 lg:items-stretch"
+      >
+        <div class="flex flex-col md:flex-row gap-13">
+          <div>
+            <img src="./assets/logo.png" alt="" />
+            <p class="text-caption-reg-italic text-brand-50 mt-2 mb-4">
+              Enter your email address to receive occasional emails from us.
+            </p>
+            <form action="" method="" class="mb-5">
+              <input
+                type="email"
+                placeholder="Email"
+                class="input border border-brand-50 bg-transparent py-3 mb-2"
+              />
+              <button type="submit" class="footer-form-btn">Submit</button>
+            </form>
+
+            <h3 class="text-body-lg text-brand-50 mb-6">Our Socials</h3>
+            <div class="">
+              <ul class="flex gap-2">
+                <li>
+                  <a href="#"
+                    ><img src="./assets/instagram.svg" alt="Instagram"
+                  /></a>
+                </li>
+                <li>
+                  <a href="#"><img src="./assets/tiktok.svg" alt="TikTok" /></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Info Links -->
+          <div class="min-w-[130px]">
+            <h3 class="text-body-lg text-brand-50 mb-5">Info</h3>
+            <ul
+              class="space-y-2 text-caption-reg-regular text-brand-50 underline"
+            >
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Refund Policy</a></li>
+              <li><a href="#">Shipping Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="w-[300px] lg:w-[600px] ml-0 lg:ml-30 flex flex-col justify-between"
+        >
+          <p class="text-caption-reg-italic text-brand-50 mb-5 lg:mb-0">
+            AA's products are solely educational. They are not intended to
+            diagnose, treat, or cure any medical condition. Results may vary.
+          </p>
+
+          <div>
+            <p class="text-body-reg-regular text-brand-50 mb-5 lg:mb-0">
+              © 2026, AccurateAttraction
+            </p>
+            <img src="./assets/cards.png" alt="Accepted payment cards" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./js/script.js"></script>
+  </body>
+</html>
